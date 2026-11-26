@@ -25,7 +25,7 @@ function configuredNotifier(emailTransport) {
     SMTP_PORT: "587",
     SMTP_USER: "cafe@example.com",
     SMTP_PASSWORD: "test-password",
-    SMTP_FROM: "Sun Star <cafe@example.com>",
+    SMTP_FROM: "Moon Cafe <cafe@example.com>",
     CAFE_NOTIFICATION_EMAIL: "owner@example.com"
   }, { emailTransport });
 }
@@ -45,7 +45,7 @@ test("sends order placed and delivered emails to customer and café", async () =
   const cafePlacedEmail = emails.find(email => email.to === "owner@example.com");
   assert.match(customerPlacedEmail.text, /Hi <Cafe customer>/);
   assert.match(customerPlacedEmail.text, /it's now confirmed/);
-  assert.match(customerPlacedEmail.text, /Thanks for supporting Sun Star Café/);
+  assert.match(customerPlacedEmail.text, /Thanks for supporting Moon Café/);
   assert.match(customerPlacedEmail.html, /&lt;Cafe customer&gt;/);
   assert.match(customerPlacedEmail.html, /Thanks for ordering/);
   assert.match(cafePlacedEmail.subject, /NEW ORDER RECEIVED — DELIVERY/);

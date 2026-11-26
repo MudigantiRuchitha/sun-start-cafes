@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: sun-star-cafe
+    name: moon-cafe
     runtime: node
     plan: free
     buildCommand: npm test

@@ -35,7 +35,7 @@ async function waitForServer(origin, process) {
 }
 
 test("admin login protects paid orders and fulfillment updates persist", async context => {
-  const tempDirectory = await mkdtemp(path.join(os.tmpdir(), "sun-star-admin-test-"));
+  const tempDirectory = await mkdtemp(path.join(os.tmpdir(), "moon-cafe-admin-test-"));
   const dataFile = path.join(tempDirectory, "orders.json");
   const paidOrderId = "SSC1234567890ABCD";
   await writeFile(dataFile, JSON.stringify([

@@ -335,9 +335,11 @@ function requireSameOrigin(request) {
 function getAdminSession(request) {
   const cookieHeader = request.headers.cookie || "";
   const sessionCookie = cookieHeader.split(";").map(value => value.trim())
-    .find(value => value.startsWith("sunStarAdminSession="));
+    .find(value => value.startsWith("moonCafeAdminSession=") || value.startsWith("sunStarAdminSession="));
   if (!sessionCookie) return null;
-  const sessionId = sessionCookie.slice("sunStarAdminSession=".length);
+  const sessionId = sessionCookie.startsWith("moonCafeAdminSession=")
+    ? sessionCookie.slice("moonCafeAdminSession=".length)
+    : sessionCookie.slice("sunStarAdminSession=".length);
   const session = adminSessions.get(sessionId);
   if (!session) return null;
   if (session.expiresAt <= Date.now()) {
@@ -378,7 +380,7 @@ function setAdminCookie(response, sessionId, maxAge) {
   const secure = APP_BASE_URL.startsWith("https://") ? "; Secure" : "";
   response.setHeader(
     "Set-Cookie",
-    `sunStarAdminSession=${sessionId}; HttpOnly; SameSite=Strict; Path=/; Max-Age=${maxAge}${secure}`
+    `moonCafeAdminSession=${sessionId}; HttpOnly; SameSite=Strict; Path=/; Max-Age=${maxAge}${secure}`
   );
 }
 
@@ -664,7 +666,7 @@ async function start() {
     });
   });
   server.listen(PORT, HOST, () => {
-    console.log(`Sun Star Café is available at ${APP_BASE_URL}`);
+    console.log(`Moon Café is available at ${APP_BASE_URL}`);
   });
 }
 

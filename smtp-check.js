@@ -30,8 +30,8 @@ async function sendSmtpCheckEmail() {
   const info = await transporter.sendMail({
     from,
     to,
-    subject: "Sun Star Cafe - SMTP Test",
-    text: "Your Sun Star Cafe Gmail SMTP setup is working."
+    subject: "Moon Cafe - SMTP Test",
+    text: "Your Moon Cafe Gmail SMTP setup is working."
   });
 
   console.log(`Test email sent to ${to}. Message ID: ${info.messageId}`);

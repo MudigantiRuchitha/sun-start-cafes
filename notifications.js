@@ -20,8 +20,8 @@ function orderMessage(order, event) {
     ? (order.paymentStatus === "PAID" ? "Cash received" : "Cash due on delivery / pickup")
     : "Paid online with PhonePe";
   const subject = isDelivered
-    ? `${order.orderType === "Pickup" ? "Your pickup is complete" : "Your order has arrived"} | Sun Star Café`
-    : `Thanks for ordering from Sun Star Café, ${order.customerName}!`;
+    ? `${order.orderType === "Pickup" ? "Your pickup is complete" : "Your order has arrived"} | Moon Café`
+    : `Thanks for ordering from Moon Café, ${order.customerName}!`;
   const text = isDelivered
     ? [
       `Hi ${order.customerName},`,
@@ -29,12 +29,12 @@ function orderMessage(order, event) {
       order.orderType === "Pickup"
         ? `Your order ${order.merchantOrderId} has been picked up.`
         : `Your order ${order.merchantOrderId} has been delivered.`,
-      "We hope you enjoy it. Thank you for choosing Sun Star Café!",
+      "We hope you enjoy it. Thank you for choosing Moon Café!",
       "",
       `Your order total: ₹${order.totalRupees}`,
       "",
       "Warm regards,",
-      "Sun Star Café"
+      "Moon Café"
     ].join("\n")
     : [
       `Hi ${order.customerName},`,
@@ -50,7 +50,7 @@ function orderMessage(order, event) {
       `Total: ₹${order.totalRupees}`,
       `Payment: ${paymentLabel}`,
       "",
-      "Thanks for supporting Sun Star Café!",
+      "Thanks for supporting Moon Café!",
       "We'll send you another email when your order is complete."
     ].join("\n");
   const html = isDelivered
@@ -60,9 +60,9 @@ function orderMessage(order, event) {
         <p>${order.orderType === "Pickup"
           ? `Order <strong>${escapeHtml(order.merchantOrderId)}</strong> has been picked up.`
           : `Order <strong>${escapeHtml(order.merchantOrderId)}</strong> has been delivered.`}</p>
-        <p>We hope you enjoy it. Thank you for choosing Sun Star Café!</p>
+        <p>We hope you enjoy it. Thank you for choosing Moon Café!</p>
         <p>Your order total: <strong>₹${order.totalRupees}</strong></p>
-        <p>Warm regards,<br>Sun Star Café</p>
+        <p>Warm regards,<br>Moon Café</p>
       </div>`
     : `<div style="font-family:Arial,sans-serif;max-width:600px;margin:auto;color:#333">
         <h2>Thanks for ordering, ${escapeHtml(order.customerName)}!</h2>
@@ -73,7 +73,7 @@ function orderMessage(order, event) {
         <h3>Your order</h3>
         <ul>${order.items.map(item => `<li>${item.quantity} × ${escapeHtml(item.name)} — ₹${item.lineTotal}</li>`).join("")}</ul>
         <p><strong>Total:</strong> ₹${order.totalRupees}<br><strong>Payment:</strong> ${escapeHtml(paymentLabel)}</p>
-        <p>Thanks for supporting Sun Star Café! We'll email you again when your order is complete.</p>
+        <p>Thanks for supporting Moon Café! We'll email you again when your order is complete.</p>
       </div>`;
   return { subject, text, html };
 }
@@ -127,7 +127,7 @@ function cafeOrderMessage(order, event) {
       "",
       ...detailLines,
       "",
-      "Update the order status in the Sun Star Café admin page when work progresses."
+      "Update the order status in the Moon Café admin page when work progresses."
     ].join("\n");
   const html = `<div style="font-family:Arial,sans-serif;max-width:680px;margin:auto;color:#222">
     <div style="background:#222;color:#fff;padding:16px">
@@ -149,7 +149,7 @@ function cafeOrderMessage(order, event) {
       ${order.notes ? `<p><strong>Customer instructions:</strong> ${escapeHtml(order.notes)}</p>` : ""}
       <p>${completed
         ? "No further fulfillment action is required."
-        : "Update the order status in the Sun Star Café admin page as work progresses."}</p>
+        : "Update the order status in the Moon Café admin page as work progresses."}</p>
     </div>
   </div>`;
   return { subject, text, html };

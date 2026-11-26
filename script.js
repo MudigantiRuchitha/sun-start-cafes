@@ -1,8 +1,10 @@
-const CART_STORAGE_KEY = "sunStarCafeCart";
-const CUSTOMER_STORAGE_KEY = "sunStarCafeCustomer";
+const CART_STORAGE_KEY = "moonCafeCart";
+const LEGACY_CART_STORAGE_KEY = "sunStarCafeCart";
+const CUSTOMER_STORAGE_KEY = "moonCafeCustomer";
+const LEGACY_CUSTOMER_STORAGE_KEY = "sunStarCafeCustomer";
 
-const menu = globalThis.SUN_STAR_MENU;
-const categories = ["All", "Drinks", "Snacks", "Puffs", "Meals"];
+const menu = globalThis.MOON_CAFE_MENU || globalThis.SUN_STAR_MENU;
+const categories = ["All", ...Array.from(new Set(menu.map(item => item.category)))];
 const money = amount => new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(amount);
 const menuItems = document.getElementById("menuItems");
 const categoryFilters = document.getElementById("categoryFilters");
@@ -36,7 +38,7 @@ let activeCategory = "All";
 function loadCart() {
   const cart = new Map();
   try {
-    const saved = localStorage.getItem(CART_STORAGE_KEY);
+    const saved = localStorage.getItem(CART_STORAGE_KEY) || localStorage.getItem(LEGACY_CART_STORAGE_KEY);
     if (!saved) return cart;
     const entries = JSON.parse(saved);
     if (!Array.isArray(entries)) throw new TypeError("Saved cart must be an array.");
@@ -55,7 +57,7 @@ const cart = loadCart();
 
 function loadCustomerDetails() {
   try {
-    const saved = localStorage.getItem(CUSTOMER_STORAGE_KEY);
+    const saved = localStorage.getItem(CUSTOMER_STORAGE_KEY) || localStorage.getItem(LEGACY_CUSTOMER_STORAGE_KEY);
     if (!saved) return null;
     const details = JSON.parse(saved);
     if (!details || typeof details !== "object") throw new TypeError("Saved customer details are invalid.");

@@ -1,8 +1,8 @@
 {
-  "name": "sun-star-cafe",
+  "name": "moon-cafe",
   "version": "1.0.0",
   "private": true,
-  "description": "Sun Star Cafe website with verified PhonePe checkout",
+  "description": "Moon Cafe website with verified PhonePe checkout",
   "engines": {
     "node": ">=22.9"
   },
